@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanTrac - Dashboard Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="wallet"></i>
+                <span>FinanTrac</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#"><i data-lucide="arrow-up-right"></i> Receitas</a>
+                <a href="#"><i data-lucide="arrow-down-left"></i> Despesas</a>
+                <a href="#"><i data-lucide="pie-chart"></i> Relatórios</a>
+                <a href="#"><i data-lucide="settings"></i> Configurações</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60" alt="Foto de Perfil" class="avatar">
+                <div class="user-info">
+                    <span class="user-name">Marina Silva</span>
+                    <span class="user-role">Premium</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="welcome">
+                    <h1>Olá, Marina</h1>
+                    <p>Aqui está o resumo do seu dinheiro hoje.</p>
+                </div>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="btn-icon"><i data-lucide="moon"></i></button>
+                    <button class="btn-primary" id="open-modal"><i data-lucide="plus"></i> Nova Transação</button>
+                </div>
+            </header>
+
+            <section class="summary-cards">
+                <div class="card balance">
+                    <div class="card-header">
+                        <span>Saldo Total</span>
+                        <i data-lucide="dollar-sign"></i>
+                    </div>
+                    <div class="card-value" id="total-balance">R$ 14.250,00</div>
+                    <span class="card-trend positive"><i data-lucide="trending-up"></i> +4.5% este mês</span>
+                </div>
+
+                <div class="card incomes">
+                    <div class="card-header">
+                        <span>Receitas</span>
+                        <i data-lucide="arrow-up-circle"></i>
+                    </div>
+                    <div class="card-value" id="total-incomes">R$ 18.900,00</div>
+                    <span class="card-trend positive"><i data-lucide="trending-up"></i> +12%</span>
+                </div>
+
+                <div class="card expenses">
+                    <div class="card-header">
+                        <span>Despesas</span>
+                        <i data-lucide="arrow-down-circle"></i>
+                    </div>
+                    <div class="card-value" id="total-expenses">R$ 4.650,00</div>
+                    <span class="card-trend negative"><i data-lucide="trending-down"></i> +8%</span>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="grid-card chart-container">
+                    <h3>Fluxo de Caixa</h3>
+                    <canvas id="finance-chart"></canvas>
+                </div>
+
+                <div class="grid-card transactions-container">
+                    <div class="card-title-action">
+                        <h3>Últimas Transações</h3>
+                        <a href="#" class="view-all">Ver todas</a>
+                    </div>
+                    <div class="transaction-list" id="transaction-list">
+                        </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Adicionar Transação</h2>
+                <button id="close-modal" class="btn-icon"><i data-lucide="x"></i></button>
+            </div>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="description">Descrição</label>
+                    <input type="text" id="description" required placeholder="Ex: Mercado, Salário...">
+                </div>
+                <div class="form-group">
+                    <label for="amount">Valor (R$)</label>
+                    <input type="number" id="amount" step="0.01" required placeholder="0,00">
+                </div>
+                <div class="form-group">
+                    <label for="type">Tipo</label>
+                    <select id="type" required>
+                        <option value="income">Receita</option>
+                        <option value="expense">Despesa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="category">Categoria</label>
+                    <select id="category" required>
+                        <option value="Alimentação">Alimentação</option>
+                        <option value="Moradia">Moradia</option>
+                        <option value="Salário">Salário</option>
+                        <option value="Lazer">Lazer</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Salvar Transação</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Inicializa os ícones do Lucide após o carregamento do DOM
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
